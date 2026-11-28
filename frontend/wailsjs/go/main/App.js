@@ -10,6 +10,10 @@ export function CancelSubtitles() {
   return window['go']['main']['App']['CancelSubtitles']();
 }
 
+export function CheckSubtitles(arg1) {
+  return window['go']['main']['App']['CheckSubtitles'](arg1);
+}
+
 export function ChooseFolder() {
   return window['go']['main']['App']['ChooseFolder']();
 }

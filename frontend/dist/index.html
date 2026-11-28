@@ -221,6 +221,21 @@
     </form>
   </dialog>
 
+  <!-- Before building in subtitles that describe foreign lines ("[speaks Chakobsa]") instead of translating them -->
+  <dialog id="foreignDlg" class="dialog dialog-sm">
+    <form method="dialog">
+      <h2 class="display">These subtitles skip the foreign-language lines</h2>
+      <p class="muted" id="foreignCount"></p>
+      <p class="muted">For example:</p>
+      <ul id="foreignExamples" class="foreign-examples" data-no-tr></ul>
+      <p>Subtitles that aren't for the hard of hearing usually translate these lines.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="add">Use them anyway</button>
+        <button class="btn btn-primary" value="other" autofocus>Pick other subtitles</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- "Not this movie?" -->
   <!-- A TV show: its episodes by season, subtitles for all of them, extras -->
   <dialog id="showPage" class="detail" aria-labelledby="showTitle">

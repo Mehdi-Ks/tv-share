@@ -6,6 +6,8 @@ export function AddSubtitles(arg1:string,arg2:string):Promise<main.PrepareResult
 
 export function CancelSubtitles():Promise<void>;
 
+export function CheckSubtitles(arg1:string):Promise<main.ForeignCheck>;
+
 export function ChooseFolder():Promise<string>;
 
 export function CountMovies(arg1:string):Promise<number>;

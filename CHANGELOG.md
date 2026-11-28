@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.11.0 (2026-11-28)
+
+- **A warning before subtitles that skip the foreign-language lines.** Some subtitles for the hard of hearing say
+  "[speaks Chakobsa]" instead of translating what's said. TV Share now notices before building them in (for
+  files next to the movie and ones found online) and offers to pick other subtitles. Subtitles that translate
+  most of those lines, and the few the film leaves untranslated on purpose, don't trigger it.
+- **Find subtitles online** lists plain subtitles first, then the ones for the hard of hearing. Subtitles that
+  only cover the foreign-language scenes are tagged **Foreign-language scenes only** and listed last.
+  Subtitles made for your exact file still come first.
+
 ## 1.10.0 (2026-11-28)
 
 - **Replace subtitles.** On a movie or episode that already has subtitles inside, *Wrong subtitles? Replace them*

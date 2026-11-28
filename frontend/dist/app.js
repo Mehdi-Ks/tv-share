@@ -1305,6 +1305,7 @@ async function searchOnline(m, lang, list, btn) {
       const tags = [];
       if (r.exact) tags.push(el("span", { class: "os-exact" }, icon("i-check"), document.createTextNode("Made for this file")));
       if (r.hi) tags.push(el("span", { class: "os-tag", text: "For the hard of hearing" }));
+      if (r.fpo) tags.push(el("span", { class: "os-tag os-fpo", title: "Only the lines spoken in another language. On their own, they leave the rest of the movie without subtitles.", text: "Foreign-language scenes only" }));
       list.append(el("li", {}, el("button", {
         type: "button", class: "os-item", disabled: preparing !== null,
         onclick: () => getOnline(m, r),
@@ -1409,7 +1410,24 @@ function showBusy(poster) {
 }
 
 // quiet: part of "Add to all episodes", which says once at the end what it did.
+// Subtitles for the hard of hearing sometimes say "[speaks Chakobsa]" instead of translating
+// the line. Say so before spending a minute building them in. Resolves true to go ahead.
+async function foreignOK(subPath) {
+  let c;
+  try { c = await api().CheckSubtitles(subPath); } catch { return true; }
+  if (!c || !c.warn) return true;
+  $("foreignCount").textContent = `${c.described} lines only say which language is spoken, instead of giving the words.`;
+  $("foreignExamples").replaceChildren(...c.examples.map((x) => el("li", { text: x })));
+  return new Promise((resolve) => {
+    const dlg = $("foreignDlg");
+    dlg.addEventListener("close", () => resolve(dlg.returnValue === "add"), { once: true });
+    dlg.returnValue = "";
+    dlg.showModal();
+  });
+}
+
 async function addSubtitles(m, subPath, quiet = false) {
+  if (!quiet && !(await foreignOK(subPath))) return "cancelled";
   const replacing = m.hasSubs;
   preparing = m.path;
   document.querySelectorAll(".card-meta .add, #dSubs .btn-primary, #sSubs .btn-primary").forEach((b) => (b.disabled = true));

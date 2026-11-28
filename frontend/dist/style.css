@@ -305,6 +305,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .os-exact { display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 600; }
 .os-exact svg { width: 12px; height: 12px; }
 .os-tag { color: var(--muted); }
+.os-fpo { color: var(--accent); }
+#foreignDlg p { margin: 0 0 10px; }
+.foreign-examples { margin: -4px 0 14px; padding-left: 20px; color: var(--text); font-size: 14px; line-height: 1.6; }
 .os-privacy { font-size: 11.5px; }
 .os-account { display: grid; gap: 10px; padding-bottom: 6px; }
 .os-steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13.5px; }

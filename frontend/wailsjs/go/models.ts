@@ -42,6 +42,24 @@ export namespace main {
 	        this.rating = source["rating"];
 	    }
 	}
+	export class ForeignCheck {
+	    described: number;
+	    translated: number;
+	    examples: string[];
+	    warn: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new ForeignCheck(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.described = source["described"];
+	        this.translated = source["translated"];
+	        this.examples = source["examples"];
+	        this.warn = source["warn"];
+	    }
+	}
 	export class SubOption {
 	    path: string;
 	    label: string;
@@ -198,6 +216,7 @@ export namespace main {
 	    exact: boolean;
 	    downloads: number;
 	    hi: boolean;
+	    fpo: boolean;
 	
 	    static createFrom(source: any = {}) {
 	        return new OSResult(source);
@@ -212,6 +231,7 @@ export namespace main {
 	        this.exact = source["exact"];
 	        this.downloads = source["downloads"];
 	        this.hi = source["hi"];
+	        this.fpo = source["fpo"];
 	    }
 	}
 	export class OSStatus {

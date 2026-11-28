@@ -93,7 +93,8 @@ type OSResult struct {
 	Release   string `json:"release"`   // the release it was made for
 	Exact     bool   `json:"exact"`     // made for this exact file (hash match)
 	Downloads int    `json:"downloads"`
-	HI        bool   `json:"hi"` // for the hard of hearing
+	HI        bool   `json:"hi"`  // for the hard of hearing
+	FPO       bool   `json:"fpo"` // foreign parts only: just the lines in another language
 }
 
 // OSStatus is what Settings shows.
@@ -215,6 +216,7 @@ func (c *osClient) search(video, title, year, lang string, season, episode int) 
 				Language      string `json:"language"`
 				DownloadCount int    `json:"download_count"`
 				HI            bool   `json:"hearing_impaired"`
+				FPO           bool   `json:"foreign_parts_only"`
 				Release       string `json:"release"`
 				HashMatch     bool   `json:"moviehash_match"`
 				Files         []struct {
@@ -238,11 +240,16 @@ func (c *osClient) search(video, title, year, lang string, season, episode int) 
 			label = strings.ToUpper(a.Language)
 		}
 		out = append(out, OSResult{FileID: a.Files[0].FileID, Language: ours, LangLabel: label,
-			Release: a.Release, Exact: a.HashMatch, Downloads: a.DownloadCount, HI: a.HI})
+			Release: a.Release, Exact: a.HashMatch, Downloads: a.DownloadCount, HI: a.HI, FPO: a.FPO})
 	}
 	sort.SliceStable(out, func(i, j int) bool {
 		if out[i].Exact != out[j].Exact {
 			return out[i].Exact
+		}
+		// Plain subtitles first, then hard of hearing (they may describe foreign lines instead of
+		// translating them), then "foreign parts only" (on their own, they cover almost nothing).
+		if ri, rj := osRank(out[i]), osRank(out[j]); ri != rj {
+			return ri < rj
 		}
 		return out[i].Downloads > out[j].Downloads
 	})
@@ -250,6 +257,16 @@ func (c *osClient) search(video, title, year, lang string, season, episode int) 
 		out = out[:20]
 	}
 	return out, nil
+}
+
+func osRank(r OSResult) int {
+	switch {
+	case r.FPO:
+		return 2
+	case r.HI:
+		return 1
+	}
+	return 0
 }
 
 // download saves one subtitle file next to the movie and returns its path and downloads left.
