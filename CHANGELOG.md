@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0 (2026-11-28)
+
+- **Replace subtitles.** On a movie or episode that already has subtitles inside, *Wrong subtitles? Replace them*
+  lets you pick other ones: a subtitle file next to the movie, or one found online. Handy when the first ones were
+  the wrong language, or describe scenes ("[speaks Fremen]") instead of translating them. The picture and sound
+  are copied as they are; the old file goes to the Recycle Bin.
+
 ## 1.9.1 (2026-11-23)
 
 - Two copies of the same episode (say a 720p and a 1080p file) are told apart on the show's page: each row shows its

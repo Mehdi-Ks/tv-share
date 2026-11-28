@@ -1224,6 +1224,7 @@ function renderDetailSubs(m) {
         el("span", { class: "muted small", text: "Or move them yourself:" }), amount,
         el("button", { class: "btn btn-ghost", disabled: busyNow, onclick: () => fixSync(m, -Number(amount.value)) }, document.createTextNode("Earlier")),
         el("button", { class: "btn btn-ghost", disabled: busyNow, onclick: () => fixSync(m, Number(amount.value)) }, document.createTextNode("Later")))));
+    box.append(replaceBox(m, busyNow));
     return;
   }
   if (!m.subs.length) {
@@ -1239,6 +1240,30 @@ function renderDetailSubs(m) {
     onclick: () => addSubtitles(m, sel.value),
   }, icon("i-plus"), document.createTextNode("Add subtitles"))));
   box.append(onlineBox(m, true));
+}
+
+// Wrong subtitles inside the movie ("[speaks Fremen]" instead of the words, another language...):
+// pick other ones. Adding subtitles always swaps out the track inside, so this is the same step.
+function replaceBox(m, busyNow) {
+  const wrap = el("div", { class: "replace-box" });
+  const body = el("div", { class: "replace-body", hidden: true });
+  const toggle = el("button", { type: "button", class: "link-btn", "aria-expanded": "false", disabled: busyNow, text: "Wrong subtitles? Replace them" });
+  toggle.addEventListener("click", () => {
+    body.hidden = !body.hidden;
+    toggle.setAttribute("aria-expanded", String(!body.hidden));
+  });
+  body.append(el("p", { class: "muted small", text: "The subtitles inside the movie are taken out and the new ones go in their place. The picture and sound stay as they are." }));
+  if (m.subs.length) {
+    const sel = el("select", { "aria-label": `Subtitle language for ${m.title}` });
+    m.subs.forEach((s, i) => sel.append(el("option", { value: s.path, text: s.label, selected: i === m.defaultSub })));
+    body.append(el("div", { class: "sub-row" }, sel, el("button", {
+      class: "btn btn-primary", disabled: busyNow,
+      onclick: () => addSubtitles(m, sel.value),
+    }, icon("i-refresh"), document.createTextNode("Replace subtitles"))));
+  }
+  body.append(onlineBox(m, m.subs.length > 0));
+  wrap.append(toggle, body);
+  return wrap;
 }
 
 // ---------- subtitles from OpenSubtitles ----------
@@ -1385,6 +1410,7 @@ function showBusy(poster) {
 
 // quiet: part of "Add to all episodes", which says once at the end what it did.
 async function addSubtitles(m, subPath, quiet = false) {
+  const replacing = m.hasSubs;
   preparing = m.path;
   document.querySelectorAll(".card-meta .add, #dSubs .btn-primary, #sSubs .btn-primary").forEach((b) => (b.disabled = true));
   const card = cardFor(m.path);
@@ -1396,9 +1422,10 @@ async function addSubtitles(m, subPath, quiet = false) {
   try {
     const res = await api().AddSubtitles(m.path, subPath);
     if (!quiet) {
-      toast(res.recycled
-        ? `Subtitles added to “${itemName(m)}”. The original is in the Recycle Bin.`
-        : `Subtitles added to “${itemName(m)}”.`);
+      toast(replacing
+        ? (res.recycled ? `Subtitles replaced in “${itemName(m)}”. The old file is in the Recycle Bin.` : `Subtitles replaced in “${itemName(m)}”.`)
+        : res.recycled ? `Subtitles added to “${itemName(m)}”. The original is in the Recycle Bin.`
+          : `Subtitles added to “${itemName(m)}”.`);
       if (res.syncNote) toast(res.syncNote, false, 7000);
     }
     if (detailMovie && detailMovie.path === m.path && res.output) detailMovie = { ...detailMovie, path: res.output };

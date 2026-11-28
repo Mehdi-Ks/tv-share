@@ -315,6 +315,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .link-inline.small { font-size: 12.5px; padding: 0; margin-top: 2px; }
 .sync-box { margin-top: 14px; display: grid; gap: 8px; }
 .sync-box .sub-row { margin-top: 0; }
+.replace-box { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.replace-box > .link-btn { margin-left: 0; }
+.replace-body { display: grid; gap: 8px; margin-top: 8px; }
+.replace-body[hidden] { display: none; }
+.replace-body .sub-row { margin-top: 0; }
+.replace-body .online-box.secondary { margin-top: 6px; }
 .nudge select { height: 36px; min-width: 0; }
 .sub-state { display: flex; align-items: center; gap: 7px; color: var(--ok); font-weight: 600; }
 .sub-state svg { width: 16px; height: 16px; }
